@@ -1,0 +1,33 @@
+# Minimal-ish Milvus standalone values for a small lab cluster.
+# Install with:
+# helm upgrade --install milvus zilliztech/milvus -n docs-rag -f deploy/helm/values-milvus-standalone.yaml
+cluster:
+  enabled: false
+
+standalone:
+  persistence:
+    enabled: true
+    persistentVolumeClaim:
+      size: 20Gi
+
+attu:
+  enabled: true
+
+minio:
+  enabled: true
+  mode: standalone
+  persistence:
+    size: 20Gi
+
+etcd:
+  enabled: true
+  replicaCount: 1
+  persistence:
+    size: 5Gi
+
+pulsar:
+  enabled: false
+pulsarv3:
+  enabled: false
+kafka:
+  enabled: false

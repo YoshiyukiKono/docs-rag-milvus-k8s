@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: docs-rag-ingest
+  namespace: docs-rag
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: ingest
+          image: docs-rag-milvus-k8s:dev
+          imagePullPolicy: IfNotPresent
+          command: ["python", "ingest_once.py"]
+          env:
+            - name: MILVUS_URI
+              value: http://milvus:19530
+            - name: MILVUS_COLLECTION
+              value: docs_rag_mvp
+            - name: DOCS_DIR
+              value: /data/docs
