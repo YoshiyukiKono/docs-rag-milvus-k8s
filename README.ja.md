@@ -386,8 +386,6 @@ Research Fabric Lab固有の以下には依存しません。
 
 ## 今後の発展案
 
-次の段階では、以下を追加すると面白いです。
-
 1. PDF入力対応
    `marker` や `pymupdf4llm` を使い、PDFをMarkdown化する。
 
